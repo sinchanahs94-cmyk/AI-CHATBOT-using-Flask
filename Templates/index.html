@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Chatbot</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+ <body>
+
+<div class="chat-container">
+
+    <h2 class="header">AI Chatbot 🤖</h2>
+
+    <!-- CHAT AREA (ONLY ONE) -->
+    <div id="chat-box">
+
+        {% for user, bot in chats %}
+
+            <div class="user-msg">
+                🧑 {{ user }}
+            </div>
+
+            <div class="bot-msg">
+                🤖 {{ bot }}
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+    <!-- INPUT AREA -->
+    <div class="input-area">
+
+        <button onclick="startVoice()">🎤</button>
+
+        <input type="text" id="user-input" placeholder="Type message...">
+
+        <button onclick="sendMessage()">Send</button>
+
+        <button onclick="clearChat()">🗑️</button>
+
+    </div>
+
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
